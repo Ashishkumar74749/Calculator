@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <title>Calculator</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body{
+        display: flex;
+        justify-content: center;
+        margin-top: 100px;
+      }
+      #calculator{
+        height: 430px;
+        width: 300px;
+        padding: 15px;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset ;
+        background-image: url('https://images.unsplash.com/photo-1585644156378-72d15fa33be5?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      }
+      .num1{
+        display: flex;
+        column-gap: 40px;
+        margin-top: 30px;
+        
+      }
+      .num2{
+        display: flex;
+         column-gap: 40px;
+         margin-top: 40px;
+      }
+      .num3{
+        display: flex;
+         column-gap: 40px;
+         margin-top: 40px;
+      }
+      .num4{
+        display: flex;
+         column-gap: 40px;
+         margin-top: 40px;
+      }
+      .num1>div{
+        height: 40px;
+        width: 50px;
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .num2>div{
+        height: 40px;
+        width: 50px;
+       
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        box-shadow: 0 ;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .num3>div{
+        height: 40px;
+        width: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        box-shadow: 0 red;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .num4>div{
+        height: 40px;
+        width: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        box-shadow: 0 red;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .black{
+        background-color: black;
+        color: white;
+      }
+      .red{
+        background-color: red;
+        color: white;
+      }
+      input{
+        height: 40px;
+        width: 265px;
+        margin-top: 15px;
+        border: none;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+        border-radius: 3px;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div id="calculator">
+      <h3>👉Ashish Kumar</h3>
+<input type="text" id="input" />
+
+      <div id="keyboard">
+        <div class="num1">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div class="black">+</div>
+        </div>
+
+        <div class="num2">
+          <div>4</div>
+          <div>5</div>
+          <div>6</div>
+          <div class="black">-</div>
+        </div>
+
+        <div class="num3">
+          <div>7</div>
+          <div>8</div>
+          <div>9</div>
+          <div class="black">*</div>
+        </div>
+
+        <div class="num4">
+          <div class="red">C</div>
+          <div>0</div>
+          <div class="black">=</div>
+          <div class="black">/</div>
+        </div>
+
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  let bag = "";
+  let keys = document.querySelectorAll("#keyboard>div>div"); 
+
+  for (let i = 0; i < keys.length; i++) {
+    keys[i].addEventListener("click", getval);
+  }
+
+  function getval(e) {
+    let targetNumber = e.target.innerText;
+
+    if (targetNumber == "C") {
+      bag = "";
+      document.querySelector("#input").value = bag;
+    } else if (targetNumber == "=") {
+      let ans = eval(bag);
+      document.querySelector("#input").value = ans;
+    } else {
+      bag += targetNumber;
+      document.querySelector("#input").value = bag;
+    }
+  }
+</script>
